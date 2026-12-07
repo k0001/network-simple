@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 
@@ -472,9 +471,5 @@ newSocket addr = NS.socket (NS.addrFamily addr)
                            (NS.addrSocketType addr)
                            (NS.addrProtocol addr)
 
--- Wrapper around 'NS5.establish' for backwards compatibility.
 ns5Establish :: NS.Socket -> [NS5.SocksMethod] -> IO NS5.SocksMethod
-ns5Establish = NS5.establish
-#if MIN_VERSION_socks(0,6,0)
-    NS5.SocksVer5
-#endif
+ns5Establish = NS5.establish NS5.SocksVer5
